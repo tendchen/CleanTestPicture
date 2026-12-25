@@ -1,0 +1,14 @@
+# Cloudflare Workers + Static Assets unified configuration
+# Serves the Web/iPhone PWA from ./web AND the cross-platform /api/stats Worker from ./cloudflare-worker/src/index.js
+name = "cleantestpicture"
+main = "cloudflare-worker/src/index.js"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "./web"
+
+# Optional: after creating a KV namespace in Cloudflare Dashboard (Storage & Databases -> KV),
+# uncomment below and paste your KV namespace id to enable persistent cross-platform stats sync:
+# [[kv_namespaces]]
+# binding = "STATS_KV"
+# id = "YOUR_KV_NAMESPACE_ID"

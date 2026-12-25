@@ -40,7 +40,13 @@ export function getOrCreateWebDeviceId() {
 
 export function getSavedSyncUrl() {
   const saved = (localStorage.getItem(LS_SYNC_URL) || "").trim();
-  return saved || DEFAULT_STATS_API_URL;
+  if (saved) return saved;
+  if (DEFAULT_STATS_API_URL) return DEFAULT_STATS_API_URL;
+  // When hosted on Cloudflare Workers with Static Assets, /api/stats lives on the same origin
+  if (typeof window !== "undefined" && /^https?:$/i.test(window.location.protocol)) {
+    return window.location.origin;
+  }
+  return "";
 }
 
 export function saveSyncUrl(raw) {

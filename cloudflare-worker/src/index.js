@@ -81,7 +81,7 @@ function buildResponse(state, dateKey) {
 
 async function loadState(env) {
   if (!env.STATS_KV) {
-    throw new Error("Missing KV binding 'STATS_KV'. Please configure wrangler.toml.");
+    throw new Error("尚未於 Cloudflare 綁定 KV 空間 'STATS_KV'");
   }
   const raw = await env.STATS_KV.get(STATE_KEY, "json");
   if (!raw || typeof raw !== "object") return emptyState();
