@@ -7,7 +7,7 @@
  * Optional default Cloudflare Worker URL (e.g. "https://clean-exam-stats.yourname.workers.dev").
  * Leave empty to let users enter/save it from the ⓘ Info modal.
  */
-export const DEFAULT_STATS_API_URL = "";
+export const DEFAULT_STATS_API_URL = "https://cleantestpicture.tend-chen.workers.dev";
 
 const LS_DEVICE_ID = "ctp_web_device_id";
 const LS_SYNC_URL = "ctp_stats_api_url";

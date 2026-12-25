@@ -142,7 +142,7 @@ class UsageStatsRepository(context: Context) {
          * Optional default Cloudflare Worker URL (e.g. "https://clean-exam-stats.yourname.workers.dev").
          * Leave blank to let users enter/override it inside the ⓘ Info dialog at runtime.
          */
-        const val DEFAULT_STATS_API_URL = ""
+        const val DEFAULT_STATS_API_URL = "https://cleantestpicture.tend-chen.workers.dev"
 
         private const val PREFS_NAME = "clean_exam_usage_stats"
         private const val KEY_DEVICE_ID = "device_id"

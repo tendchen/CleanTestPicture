@@ -6,4 +6,4 @@ compatibility_date = "2026-01-01"
 # 並將產生的 id 貼到下方 id 欄位：
 [[kv_namespaces]]
 binding = "STATS_KV"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+id = "d9b85b7530464664a991125da6156b46"
