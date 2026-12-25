@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563EB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="考卷還原" />
+  <title>考卷還原小幫手（網頁 / iPhone 版）</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ==================== HOME VIEW ==================== -->
+  <section id="homeView" class="view">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <img src="./icon.svg" alt="考卷還原小幫手" class="hero-logo" />
+          <div>
+            <div class="hero-badge">📱 網頁版 · iPhone / iPad / 電腦皆可用</div>
+            <h1>考卷還原小幫手</h1>
+          </div>
+        </div>
+        <button id="homeInfoBtn" class="info-circle-btn" type="button" aria-label="App 介紹與使用人數統計" title="App 介紹與使用人數統計">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+      </div>
+      <p class="hero-desc">
+        拍下或匯入寫過的考卷，自動去除紅藍筆批改與鉛筆痕、透視拉正、智慧框選黑筆手寫作答，並支援 Gemini AI 一鍵還原空白考卷，直接存成圖片、PDF 或 AirPrint 列印。
+      </p>
+    </header>
+
+    <main class="home-body">
+      <!-- Hidden file inputs -->
+      <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+      <input id="galleryInput" type="file" accept="image/*" multiple class="hidden" />
+      <input id="pdfInput" type="file" accept="application/pdf" class="hidden" />
+
+      <div class="action-grid">
+        <button id="btnCamera" class="import-card primary" type="button">
+          <span class="import-icon">📷</span>
+          <span>
+            <span class="import-title" style="display:block;">直接拍攝考卷</span>
+            <span class="import-sub" style="display:block;">呼叫 iPhone / 手機相機拍照，自動進入透視校正與去痕</span>
+          </span>
+        </button>
+
+        <button id="btnGallery" class="import-card teal" type="button">
+          <span class="import-icon">🖼️</span>
+          <span class="import-title">從相簿選擇</span>
+          <span class="import-sub">支援一次多選多張考卷照片</span>
+        </button>
+
+        <button id="btnPdf" class="import-card purple" type="button">
+          <span class="import-icon">📄</span>
+          <span class="import-title">匯入多頁 PDF</span>
+          <span class="import-sub">逐頁轉成高畫質考卷後處理</span>
+        </button>
+      </div>
+
+      <div class="feature-card">
+        <h2>與 Android App 同等級核心功能</h2>
+        <div class="feature-list">
+          <div class="feature-item">
+            <strong>✨ 自動去痕＋漂白</strong>
+            離線處理紅筆、藍筆、鉛筆痕與拍照陰影，圖片完全留在瀏覽器本機。
+          </div>
+          <div class="feature-item">
+            <strong>📐 四點透視裁切</strong>
+            自動偵測考卷四角並支援手動微調，斜拍考卷瞬間拉平。
+          </div>
+          <div class="feature-item">
+            <strong>🟦 自動框選＋筆刷</strong>
+            自動區分印刷字與手寫黑筆並框起來，拖曳調整大小、點 × 刪除，手指觸碰即時顯示筆刷大小。
+          </div>
+          <div class="feature-item">
+            <strong>🤖 Gemini AI 清除</strong>
+            填入自己的 Gemini API Key，直接清除同為黑色的手寫作答並保留印刷題目。
+          </div>
+        </div>
+      </div>
+
+      <div class="pwa-tip">
+        <strong>🍎 iPhone 加入主畫面小技巧：</strong>
+        在 Safari 開啟本頁後，點下方「分享」圖示 ⍐ → 選擇「加入主畫面」，就能像原生 App 一樣全螢幕使用！
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== EDITOR VIEW ==================== -->
+  <section id="editorView" class="view hidden">
+    <header class="editor-header">
+      <div class="editor-header-left">
+        <button id="btnBackHome" class="icon-btn" type="button">← 首頁</button>
+        <span id="pageIndicator" class="page-title-label">第 1 / 1 頁</span>
+      </div>
+      <div class="editor-header-right">
+        <button id="btnOpenCrop" class="icon-btn" type="button" title="透視裁切校正">📐 拉正</button>
+        <button id="btnCompare" class="icon-btn" type="button" title="切換對比原圖">👁 原圖</button>
+        <button id="editorInfoBtn" class="info-circle-btn dark" type="button" aria-label="App 介紹與使用統計" title="App 介紹與使用統計">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+        <button id="btnOpenExport" class="icon-btn primary" type="button">匯出</button>
+      </div>
+    </header>
+
+    <div id="pageBar" class="page-bar hidden"></div>
+
+    <div id="canvasStage" class="canvas-stage">
+      <canvas id="editorCanvas"></canvas>
+      <div id="stageHint" class="stage-pill">雙指縮放平移 · 單指拖曳修補</div>
+      <div class="stage-fab-group">
+        <button id="btnZoomIn" class="stage-fab" type="button" aria-label="放大">＋</button>
+        <button id="btnZoomReset" class="stage-fab" type="button" aria-label="重設縮放">⟲</button>
+        <button id="btnZoomOut" class="stage-fab" type="button" aria-label="縮小">－</button>
+      </div>
+      <div id="busyOverlay" class="busy-overlay hidden">
+        <div class="spinner"></div>
+        <div id="busyMessage">處理中…</div>
+      </div>
+    </div>
+
+    <section class="control-panel">
+      <div class="tab-row">
+        <button class="tab-btn active" data-tab="auto" type="button">✨ 自動去痕</button>
+        <button class="tab-btn" data-tab="manual" type="button">🖌 手動修補</button>
+        <button class="tab-btn" data-tab="ai" type="button">🤖 Gemini AI</button>
+      </div>
+
+      <!-- TAB 1: AUTO CLEAN -->
+      <div id="tabAuto" class="tab-content">
+        <div id="presetRow" class="chip-scroll">
+          <button class="chip active" data-preset="RED_AND_BLUE" type="button">紅藍筆去痕</button>
+          <button class="chip" data-preset="PENCIL_AND_RED" type="button">鉛筆＋紅筆</button>
+          <button class="chip" data-preset="RED_ONLY" type="button">僅去紅筆</button>
+          <button class="chip" data-preset="CLEAN_BW_PRINT" type="button">黑白列印漂白</button>
+        </div>
+
+        <div class="toggle-grid">
+          <label class="toggle-pill">
+            <span>去除紅筆</span>
+            <input id="chkRed" type="checkbox" checked />
+          </label>
+          <label class="toggle-pill">
+            <span>去除藍筆</span>
+            <input id="chkBlue" type="checkbox" checked />
+          </label>
+          <label class="toggle-pill">
+            <span>去除其他彩筆</span>
+            <input id="chkOther" type="checkbox" />
+          </label>
+          <label class="toggle-pill">
+            <span>黑白列印輸出</span>
+            <input id="chkBw" type="checkbox" />
+          </label>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head"><label for="rngRed">紅筆敏感度</label><span id="valRed">68%</span></div>
+          <input id="rngRed" type="range" min="0" max="100" value="68" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><label for="rngBlue">藍筆敏感度</label><span id="valBlue">58%</span></div>
+          <input id="rngBlue" type="range" min="0" max="100" value="58" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><label for="rngPencil">鉛筆淺灰去痕</label><span id="valPencil">15%</span></div>
+          <input id="rngPencil" type="range" min="0" max="100" value="15" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><label for="rngContrast">紙張漂白與對比增強</label><span id="valContrast">25%</span></div>
+          <input id="rngContrast" type="range" min="0" max="100" value="25" />
+        </div>
+      </div>
+
+      <!-- TAB 2: MANUAL TOUCH-UP & BOXES -->
+      <div id="tabManual" class="tab-content hidden">
+        <div class="tool-row">
+          <button id="toolBox" class="tool-btn active" type="button">⬜ 框選消除</button>
+          <button id="toolErase" class="tool-btn" type="button">🧽 白色橡皮擦</button>
+          <button id="toolRestore" class="tool-btn" type="button">↩ 還原原圖</button>
+        </div>
+
+        <div class="btn-row">
+          <button id="btnAutoBoxes" class="btn primary" type="button">✨ 自動框選消除區域</button>
+          <button id="btnClearBoxes" class="btn danger" type="button">清除全部框 (<span id="boxCountLabel">0</span>)</button>
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <strong>離線分辨「印刷 vs 手寫黑筆」</strong>
+            <small>根據行高與筆畫幾何特徵自動標出疑似黑筆作答</small>
+          </div>
+          <input id="chkBlackHw" type="checkbox" checked />
+        </div>
+
+        <div id="blackHwSensWrap" class="slider-row">
+          <div class="slider-head"><label for="rngHwSens">手寫黑筆偵測靈敏度</label><span id="valHwSens">55%</span></div>
+          <input id="rngHwSens" type="range" min="15" max="95" value="55" />
+        </div>
+
+        <div id="brushSliderWrap" class="slider-row hidden">
+          <div class="slider-head"><label for="rngBrush">筆刷大小（觸碰畫面會顯示圓圈）</label><span id="valBrush">24</span></div>
+          <input id="rngBrush" type="range" min="6" max="80" value="24" />
+        </div>
+
+        <div class="box-legend">
+          <span><i class="dot" style="background:#ea580c"></i>自動偵測（彩筆/鉛筆）</span>
+          <span><i class="dot" style="background:#7c3aed"></i>疑似黑筆手寫</span>
+          <span><i class="dot" style="background:#dc2626"></i>手動框選（拖角可縮放、點×刪除）</span>
+        </div>
+
+        <div class="btn-row">
+          <button id="btnUndo" class="btn" type="button" disabled>↶ 復原筆畫</button>
+          <button id="btnRedo" class="btn" type="button" disabled>↷ 重做筆畫</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: GEMINI AI -->
+      <div id="tabAi" class="tab-content hidden">
+        <div class="note-box">
+          使用 Google Gemini 影像編輯模型去除「與題目同為黑色」的手寫作答與計算過程，同時盡量保留印刷文字與圖形。API Key 僅儲存在您本機瀏覽器。
+        </div>
+        <div class="field">
+          <label for="aiApiKey">Gemini API Key</label>
+          <input id="aiApiKey" type="password" placeholder="AIza..." autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="aiModel">模型名稱</label>
+          <select id="aiModel">
+            <option value="gemini-2.5-flash-image">gemini-2.5-flash-image（推薦，快速）</option>
+            <option value="gemini-2.0-flash-exp-image-generation">gemini-2.0-flash-exp-image-generation</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="aiPrompt">指令 Prompt（可自訂）</label>
+          <textarea id="aiPrompt"></textarea>
+        </div>
+        <div class="btn-row">
+          <button id="btnRunAi" class="btn primary" type="button">🤖 執行 Gemini AI 清除本頁</button>
+          <button id="btnClearAiResult" class="btn hidden" type="button">回復離線結果</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ==================== PERSPECTIVE CROP MODAL ==================== -->
+  <div id="cropModal" class="fullscreen-modal hidden">
+    <div class="crop-header">
+      <button id="btnCropCancel" class="icon-btn" type="button">取消</button>
+      <strong>拖曳四角對齊考卷邊緣</strong>
+      <button id="btnCropApply" class="icon-btn primary" type="button">套用拉正</button>
+    </div>
+    <div class="crop-stage">
+      <canvas id="cropCanvas"></canvas>
+    </div>
+    <div class="crop-footer">
+      <button id="btnCropAuto" class="btn primary" type="button">✨ 自動偵測四角</button>
+      <button id="btnCropReset" class="btn" type="button">重設整張圖</button>
+    </div>
+  </div>
+
+  <!-- ==================== EXPORT MODAL ==================== -->
+  <div id="exportModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">📤 匯出與列印</h3>
+        <button id="btnCloseExport" class="modal-close" type="button" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-body">
+        <button id="btnExportPng" class="btn primary" type="button">🖼️ 儲存／分享本頁圖片 (PNG)</button>
+        <button id="btnExportPdf" class="btn secondary" type="button">📄 匯出全部頁面成 PDF</button>
+        <button id="btnPrint" class="btn" type="button">🖨️ 直接列印（支援 iPhone AirPrint）</button>
+        <div class="note-box">
+          在 iPhone Safari 點「儲存／分享本頁圖片」會自動開啟 iOS 分享選單，可直接「儲存影像」至相簿，或透過 LINE／AirDrop 傳送。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ⓘ APP INFO & USAGE STATS MODAL ==================== -->
+  <div id="infoModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:900;">i</span>
+          關於「考卷還原小幫手」
+        </h3>
+        <button id="btnCloseInfo" class="modal-close" type="button" aria-label="關閉">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <strong style="font-size:14px;">App 介紹</strong>
+          <p style="margin:6px 0 0;font-size:13px;line-height:1.55;color:#475569;">
+            「考卷還原小幫手」專為學生複習與家長整理考卷設計，同時支援 <strong>Android App</strong> 與 <strong>網頁版（iPhone Safari / iPad / 電腦）</strong>。
+            提供離線自動去紅藍筆與鉛筆痕、四點透視裁切、印刷 vs 手寫自動框選與筆刷修補、以及 Gemini AI 清除黑筆作答，讓寫過的考卷一鍵還原成乾淨空白卷！
+          </p>
+        </div>
+
+        <div class="combined-stats-card">
+          <div class="combined-label">合計累積使用次數（手機版 ＋ 網頁版）</div>
+          <div id="statCombinedTotal" class="combined-big">0</div>
+          <div class="combined-sub-row">
+            <div class="combined-sub-item">
+              <strong id="statCombinedUsers">0</strong>
+              <span>合計使用人數</span>
+            </div>
+            <div class="combined-sub-item">
+              <strong id="statCombinedToday">0</strong>
+              <span>合計今日次數</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="platform-grid">
+          <div class="platform-card android">
+            <h4>📱 手機版 (Android)</h4>
+            <div class="stat-line"><span>當天使用次數</span><strong id="statAndroidToday">0</strong></div>
+            <div class="stat-line"><span>累積使用次數</span><strong id="statAndroidTotal">0</strong></div>
+            <div class="stat-line"><span>使用人數</span><strong id="statAndroidUsers">0</strong></div>
+          </div>
+          <div class="platform-card web">
+            <h4>🌐 網頁版 (Web/iOS)</h4>
+            <div class="stat-line"><span>當天使用次數</span><strong id="statWebToday">0</strong></div>
+            <div class="stat-line"><span>累積使用次數</span><strong id="statWebTotal">0</strong></div>
+            <div class="stat-line"><span>使用人數</span><strong id="statWebUsers">0</strong></div>
+          </div>
+        </div>
+
+        <div class="sync-status">
+          <span id="statSyncText">統計載入中…</span>
+          <span id="statSyncBadge" class="sync-pill">本機模式</span>
+        </div>
+
+        <details class="sync-details">
+          <summary>⚙️ 跨平台即時同步設定（Cloudflare Worker API）</summary>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:12px;color:#475569;line-height:1.45;">
+              填入部署好的 Cloudflare Worker 網址（例如 <code>https://clean-exam-stats.你的帳號.workers.dev</code>），Android 手機版與 iPhone 網頁版即可共用同一份即時統計。
+            </div>
+            <div class="field">
+              <input id="inputStatsUrl" type="url" placeholder="https://clean-exam-stats.xxx.workers.dev" />
+            </div>
+            <div class="btn-row">
+              <button id="btnSaveStatsUrl" class="btn primary" type="button">儲存並立即同步</button>
+              <button id="btnRefreshStats" class="btn" type="button">重新整理</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnCloseInfoBottom" class="btn primary" style="flex:0 0 auto;min-width:96px;" type="button">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Print Container -->
+  <div id="printArea"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- External CDN libraries for PDF import (PDF.js) and PDF export (jsPDF) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

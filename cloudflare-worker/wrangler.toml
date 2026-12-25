@@ -1,0 +1,9 @@
+name = "clean-exam-stats"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# 請先執行 `npx wrangler kv namespace create STATS_KV`
+# 並將產生的 id 貼到下方 id 欄位：
+[[kv_namespaces]]
+binding = "STATS_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

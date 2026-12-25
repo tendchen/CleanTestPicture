@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft drop shadow under exam paper -->
+    <path
+        android:fillColor="#2A0B2545"
+        android:pathData="M35.5,31.5 L59.5,31.5 L69.5,41.5 L69.5,73.5 C69.5,75.99 67.49,78 65,78 L35.5,78 C33.01,78 31,75.99 31,73.5 L31,36 C31,33.51 33.01,31.5 35.5,31.5 Z" />
+
+    <!-- Clean white exam sheet with folded top-right corner -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34.5,29 L58,29 L68,39 L68,71.5 C68,73.99 65.99,76 63.5,76 L34.5,76 C32.01,76 30,73.99 30,71.5 L30,33.5 C30,31.01 32.01,29 34.5,29 Z" />
+
+    <!-- Folded dog-ear corner shadow & flap -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M58,29 L58,36.5 C58,37.88 59.12,39 60.5,39 L68,39 Z" />
+
+    <!-- Printed exam header bar (preserved printed ink) -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M36.5,36 L51.5,36 C52.33,36 53,36.67 53,37.5 C53,38.33 52.33,39 51.5,39 L36.5,39 C35.67,39 35,38.33 35,37.5 C35,36.67 35.67,36 36.5,36 Z" />
+
+    <!-- Printed question lines -->
+    <path
+        android:fillColor="#475569"
+        android:pathData="M36.2,44 L59.8,44 C60.46,44 61,44.54 61,45.2 C61,45.86 60.46,46.4 59.8,46.4 L36.2,46.4 C35.54,46.4 35,45.86 35,45.2 C35,44.54 35.54,44 36.2,44 Z" />
+    <path
+        android:fillColor="#64748B"
+        android:pathData="M36.2,50.5 L53.5,50.5 C54.16,50.5 54.7,51.04 54.7,51.7 C54.7,52.36 54.16,52.9 53.5,52.9 L36.2,52.9 C35.54,52.9 35,52.36 35,51.7 C35,51.04 35.54,50.5 36.2,50.5 Z" />
+    <path
+        android:fillColor="#64748B"
+        android:pathData="M36.2,57.5 L46.2,57.5 C46.86,57.5 47.4,58.04 47.4,58.7 C47.4,59.36 46.86,59.9 46.2,59.9 L36.2,59.9 C35.54,59.9 35,59.36 35,58.7 C35,58.04 35.54,57.5 36.2,57.5 Z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M36.2,64.5 L45.0,64.5 C45.66,64.5 46.2,65.04 46.2,65.7 C46.2,66.36 45.66,66.9 45.0,66.9 L36.2,66.9 C35.54,66.9 35,66.36 35,65.7 C35,65.04 35.54,64.5 36.2,64.5 Z" />
+
+    <!-- Red grading checkmark being erased -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M48.5,57.2 L53.2,62.2 L62.5,50.2"
+        android:strokeColor="#EF4444"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+
+    <!-- Clean white wipe gleam left behind the eraser -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M48.5,71.2 L62.5,71.2"
+        android:strokeColor="#BAE6FD"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+
+    <!-- Fading red residue mark near eraser tip -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M49.5,66.4 L55.5,66.4"
+        android:strokeColor="#FCA5A5"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+
+    <!-- Angled two-tone school eraser actively wiping the grading mark -->
+    <group
+        android:pivotX="65"
+        android:pivotY="63"
+        android:rotation="-42">
+
+        <!-- Eraser drop shadow -->
+        <path
+            android:fillColor="#300B2545"
+            android:pathData="M54.5,57.5 L77.5,57.5 C79.43,57.5 81,59.07 81,61 L81,68.5 C81,70.43 79.43,72 77.5,72 L54.5,72 C52.57,72 51,70.43 51,68.5 L51,61 C51,59.07 52.57,57.5 54.5,57.5 Z" />
+
+        <!-- Soft pink-white rubber erasing tip (left end) -->
+        <path
+            android:fillColor="#FFE4E6"
+            android:pathData="M53.5,56 L62,56 L62,70 L53.5,70 C51.57,70 50,68.43 50,66.5 L50,59.5 C50,57.57 51.57,56 53.5,56 Z" />
+
+        <!-- Subtle bevel along bottom of rubber tip -->
+        <path
+            android:fillColor="#FECDD3"
+            android:pathData="M50,65.5 L62,65.5 L62,70 L53.5,70 C51.57,70 50,68.43 50,66.5 Z" />
+
+        <!-- Warm coral-amber eraser grip sleeve (right end) -->
+        <path android:pathData="M61.5,56 L76.5,56 C78.43,56 80,57.57 80,59.5 L80,66.5 C80,68.43 78.43,70 76.5,70 L61.5,70 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:startX="62"
+                    android:startY="56"
+                    android:endX="79"
+                    android:endY="70"
+                    android:type="linear">
+                    <item android:color="#FBBF24" android:offset="0.0" />
+                    <item android:color="#F97316" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Crisp white sleeve band -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M61.5,56 L64,56 L64,70 L61.5,70 Z" />
+
+        <!-- Subtle specular highlight on sleeve -->
+        <path
+            android:fillColor="#44FFFFFF"
+            android:pathData="M65.5,58 L76,58 C77.1,58 78,58.9 78,60 C78,60.6 77.5,61 76.8,61 L65.5,61 Z" />
+    </group>
+
+    <!-- Magic clean sparkles -->
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M73.5,33.5 L74.9,37.6 L79,39 L74.9,40.4 L73.5,44.5 L72.1,40.4 L68,39 L72.1,37.6 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M78,45 L78.8,47.2 L81,48 L78.8,48.8 L78,51 L77.2,48.8 L75,48 L77.2,47.2 Z" />
+</vector>

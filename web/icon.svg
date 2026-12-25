@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded app icon background -->
+  <rect width="108" height="108" rx="24" fill="url(#bg)"/>
+  <circle cx="88" cy="18" r="24" fill="#FFFFFF" fill-opacity="0.08"/>
+  <circle cx="16" cy="94" r="20" fill="#FFFFFF" fill-opacity="0.06"/>
+
+  <!-- Exam sheet with folded corner -->
+  <g filter="url(#shadow)">
+    <path d="M25 22 C25 19.2 27.2 17 30 17 L64 17 L79 32 L79 84 C79 86.8 76.8 89 74 89 L30 89 C27.2 89 25 86.8 25 84 Z" fill="url(#paper)"/>
+    <path d="M64 17 L79 32 L68 32 C65.8 32 64 30.2 64 28 Z" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Printed exam lines -->
+  <rect x="33" y="29" width="24" height="3.6" rx="1.8" fill="#1E293B"/>
+  <rect x="33" y="38.5" width="38" height="2.6" rx="1.3" fill="#64748B"/>
+  <rect x="33" y="46.5" width="34" height="2.6" rx="1.3" fill="#64748B"/>
+  <rect x="33" y="54.5" width="22" height="2.6" rx="1.3" fill="#94A3B8"/>
+  <rect x="33" y="64" width="16" height="2.6" rx="1.3" fill="#CBD5E1"/>
+  <rect x="33" y="72" width="18" height="2.6" rx="1.3" fill="#CBD5E1"/>
+
+  <!-- Fading red teacher checkmark being erased -->
+  <path d="M51 35 L58 43 L73 25" fill="none" stroke="#EF4444" stroke-opacity="0.88" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Blue handwritten mark partially erased -->
+  <path d="M35 59 Q41 53 45 59 T55 57" fill="none" stroke="#3B82F6" stroke-opacity="0.72" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Clean bright sweep trail behind eraser -->
+  <path d="M44 76 L64 56 L77 69 L57 89 Z" fill="#FFFFFF" fill-opacity="0.92"/>
+
+  <!-- Two-tone tilted eraser -->
+  <g transform="translate(65 69) rotate(-38)" filter="url(#shadow)">
+    <rect x="-15" y="-8.5" width="30" height="17" rx="4.5" fill="#F8FAFC"/>
+    <path d="M-15 -4 C-15 -6.5 -13 -8.5 -10.5 -8.5 L2 -8.5 L2 8.5 L-10.5 8.5 C-13 8.5 -15 6.5 -15 4 Z" fill="#FB7185"/>
+    <path d="M2 -8.5 L10.5 -8.5 C13 -8.5 15 -6.5 15 -4 L15 4 C15 6.5 13 8.5 10.5 8.5 L2 8.5 Z" fill="#38BDF8"/>
+    <rect x="-1" y="-8.5" width="3.5" height="17" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Clean sparkles -->
+  <path d="M84 44 L85.8 48.2 L90 50 L85.8 51.8 L84 56 L82.2 51.8 L78 50 L82.2 48.2 Z" fill="#FDE047"/>
+  <path d="M20 40 L21.1 42.9 L24 44 L21.1 45.1 L20 48 L18.9 45.1 L16 44 L18.9 42.9 Z" fill="#BAE6FD"/>
+</svg>

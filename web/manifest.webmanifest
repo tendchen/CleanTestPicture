@@ -1,0 +1,20 @@
+{
+  "name": "考卷還原小幫手",
+  "short_name": "考卷還原",
+  "description": "手機與網頁皆可用的考卷去痕工具：自動去除紅藍筆與鉛筆、透視拉正、手動框選修補與 Gemini AI 清除黑筆作答",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F1F5F9",
+  "theme_color": "#2563EB",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
